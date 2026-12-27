@@ -163,8 +163,8 @@ static int MakeInput(IWICImagingFactory* wic, Image& img, std::vector<float>& in
     hr = scaler->Initialize(bitmap.Get(), kSide, kSide, WICBitmapInterpolationModeFant);
     if (FAILED(hr)) return HrCode(hr, EXIT_READ);
 
-    std::vector<uint8_t> small((size_t)kSide * kSide * 4);
-    hr = scaler->CopyPixels(nullptr, kSide * 4, (UINT)small.size(), small.data());
+    std::vector<uint8_t> scaled((size_t)kSide * kSide * 4);
+    hr = scaler->CopyPixels(nullptr, kSide * 4, (UINT)scaled.size(), scaled.data());
     if (FAILED(hr)) return HrCode(hr, EXIT_READ);
 
     const float mean[3] = {0.485f, 0.456f, 0.406f};
@@ -174,7 +174,7 @@ static int MakeInput(IWICImagingFactory* wic, Image& img, std::vector<float>& in
 
     for (size_t i = 0; i < plane; i++) {
         for (int c = 0; c < 3; c++) {
-            const float v = small[i * 4 + (2 - c)] / 255.0f;  // BGRA -> RGB
+            const float v = scaled[i * 4 + (2 - c)] / 255.0f;  // BGRA -> RGB
             input[c * plane + i] = (v - mean[c]) / dev[c];
         }
     }
