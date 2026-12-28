@@ -11540,9 +11540,12 @@ std::wstring InkSubjectKey(const std::wstring& wallpaper) {
     return key;
 }
 
+bool AiStaleCutout(const std::wstring& picture, const std::wstring& path);
+
 std::wstring InkSubjectFor(const std::wstring& wallpaper) {
     std::wstring subject = GetStoredString(InkSubjectKey(wallpaper).c_str());
-    if (!subject.empty() && !PathFileExists(subject.c_str())) {
+    if (!subject.empty() && (!PathFileExists(subject.c_str()) ||
+                             AiStaleCutout(wallpaper, subject))) {
         subject.clear();
     }
     return subject;
@@ -12070,6 +12073,12 @@ DWORD WINAPI AiRunThread(LPVOID) {
 }
 
 void AiLink() {
+    if (AiStaleCutout(g_aiPicture, g_aiOut)) {
+        AiBox(L"The wallpaper changed while the cutout was being made. "
+              L"Press I again to use the current picture.",
+              MB_OKCANCEL | MB_ICONWARNING);
+        return;
+    }
     if (UserSetString(InkSubjectKey(g_aiPicture).c_str(), g_aiOut.c_str())) {
         AiBox(std::wstring(L"The cutout is ready. Ink, Dust, Anime and Breathe "
                            L"will use it for:\n\n") +
@@ -12321,6 +12330,17 @@ bool AiIsOwnCutout(const std::wstring& path) {
            path.find(L'\\', prefix.size()) == std::wstring::npos &&
            _wcsicmp(PathFindExtensionW(path.c_str()), L".png") == 0;
 }
+// Only generated filenames in the helper directory encode source metadata.
+// Leave manual assignments alone, including PNGs with ordinary names there.
+bool AiStaleCutout(const std::wstring& picture, const std::wstring& path) {
+    PCWSTR leaf = PathFindFileNameW(path.c_str());
+    if (wcslen(leaf) != 20 || wcsspn(leaf, L"0123456789abcdefABCDEF") != 16 ||
+        _wcsicmp(leaf + 16, L".png") != 0 || !AiIsOwnCutout(path)) {
+        return false;
+    }
+    return _wcsicmp(leaf, AiCutoutName(picture).c_str()) != 0;
+}
+
 // ===== END AI CUTOUT =====
 
 // A picture of the folder comes in as the wallpaper, with the transition
