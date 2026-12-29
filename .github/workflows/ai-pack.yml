@@ -111,30 +111,29 @@ jobs:
           AI CUTOUT PACK for Fast Wallpaper Switcher
           ==========================================
 
+          This helper is optional and is not part of the mod.
+          Run it only if you trust it. You use it at your own risk.
+
           HOW TO INSTALL
 
           1. Find AI-Cutout-Pack.zip. It is usually in your Downloads folder.
           2. Right-click it. Click "Extract All". Click "Extract".
-          3. A new folder opens. Press Ctrl+A to select everything in it.
-          4. Press Ctrl+C to copy.
-          5. Hold the Windows key and press R. A small box opens.
-          6. Type this in the box and press Enter:
-                 %LOCALAPPDATA%
-          7. Open the folder FastWallpaperSwitcher.
-             If it is not there, make a new folder with exactly that name, then open it.
-          8. Open the folder AI.
-             If it is not there, make a new folder with exactly that name, then open it.
-          9. Press Ctrl+V to paste.
-          10. Done. Open the wallpaper picker, choose a picture, press I.
+          3. You can move the new folder anywhere. Keep all its files together.
+          4. Right-click cutout-helper.exe and click "Copy as path".
+             On Windows 10, hold Shift while you right-click.
+          5. Open Windhawk. Open Fast Wallpaper Switcher. Click "Settings".
+          6. Click the box "AI cutout helper (path to .exe)" and press Ctrl+V.
+          7. Click "Save settings".
+          8. Open the wallpaper picker, choose a picture, press I.
 
           IMPORTANT
-          - Put the files straight inside AI, not in another folder inside it.
-          - Do not add, rename or change any file in AI. The mod will refuse to run.
-          - You need a 64-bit Windows 10 or 11 PC with at least 5 GB of free memory.
+          - You need 64-bit Windows 10 or 11, 8 GB of RAM or more,
+            and about 5 GB of free memory.
           - Everything runs on your PC. Your pictures are not sent anywhere.
 
           HOW TO REMOVE
-          Delete the AI folder.
+          Delete this folder by hand. Then empty the box in the mod settings
+          and save. To delete the cutouts, press Shift+I in the picker.
 
           COMMAND LINE
           cutout-helper.exe --in <picture> --out <png>
